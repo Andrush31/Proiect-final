@@ -1,0 +1,5 @@
+Date,Time,Track_ID,Shoe_Type,Confidence,Stability_Level,Daily_Protective_Count,Daily_Normal_Count
+2025-08-05,08:44:51,2,normal,0.736,1.0,0,1
+2025-08-05,08:44:59,2,normal,0.723,1.0,0,2
+2025-08-05,20:26:39,3,normal,0.907,1.0,0,3
+2025-08-05,20:27:09,8,normal,0.742,1.0,0,4
