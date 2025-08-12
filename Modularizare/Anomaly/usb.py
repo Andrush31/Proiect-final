@@ -36,15 +36,15 @@ import cv2
 from ultralytics import YOLO
 
 # Define path to model and other user variables
-model_path = 'm_model.pt'  # Path to model
+model_path = 'm_model2.pt'  # Path to model
 min_thresh = 0.50  # Minimum detection threshold
-cam_index = 0  # Index of USB camera
+cam_index = 1  # Index of USB camera
 imgW, imgH = 1280, 720  # Resolution to run USB camera at
 record = False  # Record result video
 
 # Create dictionary to hold info about candy calories and sugar. Each entry is stored as {'candy_type': [calories, grams sugar]}
 # These were taken from the Costco candy packaging: https://www.costco.com/.product.100333887.html and https://www.costco.com/.product.100688986.html
-nutrition_info = {'gaura furtun neperforata', 'gaura furtun perforata'}
+nutrition_info = {'gaura furtun neperforata', 'gaura furtun perforata','gaura perfecta', 'gaura dreptunghiulara','gaura cu defect de concetricitate' ,'gaura surub transport'}
 
 # Check if model file exists and is valid
 if (not os.path.exists(model_path)):
@@ -56,7 +56,7 @@ model = YOLO(model_path, task='detect')
 labels = model.names
 
 # Initialize camera
-cap = cv2.VideoCapture(1)
+cap = cv2.VideoCapture(0)
 ret = cap.set(3, imgW)
 ret = cap.set(4, imgH)
 
@@ -67,7 +67,7 @@ if record == True:
     recorder = cv2.VideoWriter(record_name, cv2.VideoWriter_fourcc(*'MJPG'), record_fps, (imgW, imgH))
 
 # Set bounding box colors (using the Tableu 10 color scheme)
-bbox_colors = [(164, 120, 87), (68, 148, 228)]
+bbox_colors = [(164,120,87), (68,148,228), (93,97,209), (178,182,133), (88,159,106), (96,202,231)]
 
 # Begin inference loop
 while True:

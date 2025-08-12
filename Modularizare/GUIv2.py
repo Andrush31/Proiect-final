@@ -1,21 +1,13 @@
-# Import necessary libraries
 import customtkinter as ctk
 import cv2
-import numpy as np
 import os
-from deepface import DeepFace
 import threading
 import modal
 import Anom
 import shoes_detection3
 import app2
-import multiprocessing
 from PIL import Image
-import traceback
 import time
-import queue
-from concurrent.futures import ThreadPoolExecutor
-import logging
 
 
 class GUI:

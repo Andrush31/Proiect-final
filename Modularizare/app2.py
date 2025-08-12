@@ -23,7 +23,7 @@ class HandGestureRecognition:
         self.stop_event = threading.Event()
         
         # Initialize parameters
-        self.cap_device = 0
+        self.cap_device = 1
         self.cap_width = 1280  # Higher resolution for better quality
         self.cap_height = 720  # Higher resolution for better quality
         self.use_static_image_mode = False

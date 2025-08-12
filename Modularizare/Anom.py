@@ -17,13 +17,14 @@ class Anomaly:
 
         try:
             # Configuration - same as your original
-            model_path = 'm_model.pt'
+            model_path = 'm_model2.pt'
             min_thresh = 0.30
             cam_index = 0
             imgW, imgH = 1280, 720
             record = False
-            nutrition_info = {'gaura furtun neperforata', 'gaura furtun perforata'}
-            bbox_colors = [(164, 120, 87), (68, 148, 228)]
+            nutrition_info = {'gaura furtun neperforata', 'gaura furtun perforata','gaura perfecta', 'gaura dreptunghiulara','gaura cu defect de concetricitate' ,'gaura surub transport'}
+
+            bbox_colors = [(164,120,87), (68,148,228), (93,97,209), (178,182,133), (88,159,106), (96,202,231)]
 
             # Initialize resources
             if not os.path.exists(model_path):
@@ -32,7 +33,7 @@ class Anomaly:
 
             self.model = YOLO(model_path, task='detect')
             labels = self.model.names
-            self.cap = cv2.VideoCapture(1)
+            self.cap = cv2.VideoCapture(0)
             self.cap.set(3, imgW)
             self.cap.set(4, imgH)
 
